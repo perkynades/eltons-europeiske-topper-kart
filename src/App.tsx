@@ -124,12 +124,6 @@ function App() {
                 className="p-0"
             >
               <div className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-nowrap">
-              <span
-                  className="size-1.5 rounded-full"
-                  style={{
-                    background: "#000"
-                  }}
-              />
                 <span className="font-medium">
                 {selected.planePath.origin} → {selected.planePath.destination}
               </span>
