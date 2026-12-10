@@ -1,11 +1,12 @@
 import {
   Map,
-  MapArc, type MapArcDatum,
+  MapArc, type MapArcDatum, MapControls, MapGeoJSON,
   MapMarker, MapPopup,
   MarkerContent,
   MarkerLabel,
 } from "@/components/ui/map";
 import {useMemo, useState} from "react";
+import {vatikanstatenPolygon} from "./landPolygoner/vatikanstaten.ts";
 
 interface PlanePath extends MapArcDatum {
   origin: string
@@ -75,6 +76,13 @@ function App() {
   return (
     <div className="relative h-[1200px] w-full">
       <Map center={[10.349362191404117, 50.022377118546984]} zoom={4} projection={{ type: "globe"}}>
+        <MapControls
+            position="top-right"
+            showZoom
+            showCompass
+            showLocate
+            showFullscreen
+        />
         <MapArc<PlanePath>
             data={planePaths}
             paint={{ "line-color": "#000", "line-width": 1.5}}
@@ -136,6 +144,12 @@ function App() {
               </div>
             </MapPopup>
         )}
+
+        <MapGeoJSON
+            data={vatikanstatenPolygon}
+            fillPaint={{ "fill-color": "#3b82f6", "fill-opacity": 0.25 }}
+            linePaint={{ "line-color": "#2563eb", "line-width": 2 }}
+        />
       </Map>
     </div>
   )
