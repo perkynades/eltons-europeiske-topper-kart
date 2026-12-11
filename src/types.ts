@@ -12,7 +12,13 @@ export interface Land {
 
 export interface KartData {
     flyruter: Flyrute[]
-    landPolygon: FeatureCollection
+    landPolygon: LandPolygon
+    hotellMarkører: HotellMarkør[]
+}
+
+export interface LandPolygon extends FeatureCollection {
+    fillPaint: string
+    lineColor: string
 }
 
 export interface Flyrute extends MapArcDatum {
@@ -20,4 +26,11 @@ export interface Flyrute extends MapArcDatum {
     destination: string
     flightId: string
     flightTime: string
+}
+
+export interface HotellMarkør {
+    navn: string
+    lng: number
+    lat: number
+    antallOvernattinger: number
 }

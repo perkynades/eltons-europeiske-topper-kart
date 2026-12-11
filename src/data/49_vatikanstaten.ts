@@ -1,5 +1,4 @@
-import type {Flyrute, Land} from "../types.ts";
-import type {FeatureCollection} from "geojson";
+import type {Flyrute, HotellMarkør, Land, LandPolygon} from "../types.ts";
 
 const vatikanstatenFlyruter: Flyrute[] = [
     {
@@ -118,7 +117,7 @@ const vatikanstatenPolygonKoordinater = [
     ]
 ]
 
-const vatikanstatenPolygon: FeatureCollection = {
+const vatikanstatenPolygon: LandPolygon = {
     type: "FeatureCollection",
     features: [
         {
@@ -129,8 +128,19 @@ const vatikanstatenPolygon: FeatureCollection = {
                 coordinates: vatikanstatenPolygonKoordinater
             }
         }
-    ]
+    ],
+    fillPaint: "#f1e88e",
+    lineColor: "#fff463"
 }
+
+const vatikanstatenHotellMarkører: HotellMarkør[] = [
+    {
+        navn: "Hotel Pacific Roma",
+        lng: 12.446034538768524,
+        lat: 41.9106008823628,
+        antallOvernattinger: 2
+    }
+]
 
 export const vatikanstatenLandData: Land = {
     land: "Vatikanstaten",
@@ -140,6 +150,7 @@ export const vatikanstatenLandData: Land = {
     tom: "23.02.2025",
     kartData: {
         flyruter: vatikanstatenFlyruter,
-        landPolygon: vatikanstatenPolygon
+        landPolygon: vatikanstatenPolygon,
+        hotellMarkører: vatikanstatenHotellMarkører
     }
 }
