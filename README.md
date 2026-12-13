@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Eltons europeiske topper kart
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Kart som visualiserer reisene relatert til Eltons europeiske topper prosjektet
 
-Currently, two official plugins are available:
+## Eksempel på overpass turbo spørring for en spesifik toglinje
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+[out:json][timeout:60];
+area["name"="Lazio"]["admin_level"="4"]->.lazio;
+(
+  relation["type"="route"]["route"="train"]["name"~"Leonardo",i](area.lazio);
+  relation["type"="route"]["route"="train"]["from"~"Fiumicino",i]["to"~"Termini",i](area.lazio);
+  relation["type"="route"]["route"="train"]["from"~"Termini",i]["to"~"Fiumicino",i](area.lazio);
+)->.routes;
+.routes out body;
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+// Only track members (empty role), skipping stops and platforms
+way(r.routes:"")->.tracks;
+.tracks out body;
+node(w.tracks);
+out skel qt;
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Konvertere Open Street Map togruter til et array av koordinater (lat, lng)
+
+### Eksempel for alle ruter -> [{ id, navn, koordinater: [[lon, lat], ...] }, ...]
+
+```bash
+./osm-til-koordinater.sh src/data/49_vatikanstaten/tog.geojson
+```
+
+### Eksempel til et vanlig array av koordinater
+
+```bash
+./osm-til-koordinater.sh src/data/49_vatikanstaten/tog.geojson src/data/49_vatikanstaten/tog.json 11856
+```

@@ -1,4 +1,5 @@
-import type {Flyrute, HotellMarkør, Land, LandPolygon} from "../types.ts";
+import type { Flyrute, HotellMarkør, HøyestePunktMarkør, Land, LandPolygon, Togrute } from "../../types.ts";
+import { romaFiumicinoTilRomaTermini } from "./tog.ts";
 
 const vatikanstatenFlyruter: Flyrute[] = [
     {
@@ -17,7 +18,7 @@ const vatikanstatenFlyruter: Flyrute[] = [
         from: [12.254831157675143, 41.7955958036534],
         to: [17.92981733305103, 59.649310205786314],
         flightId: "D84356",
-        flightTime: "3t 10m"
+        flightTime: "3t 10m",
     },
     {
         id: "arn-osl",
@@ -26,9 +27,9 @@ const vatikanstatenFlyruter: Flyrute[] = [
         from: [17.92981733305103, 59.649310205786314],
         to: [11.09964854756634, 60.193833896921355],
         flightId: "DY817",
-        flightTime: "1t"
-    }
-]
+        flightTime: "1t",
+    },
+];
 
 const vatikanstatenPolygonKoordinater = [
     [
@@ -114,8 +115,8 @@ const vatikanstatenPolygonKoordinater = [
         [12.450822610387196, 41.900572706552595],
         [12.451772536289013, 41.900331530665326],
         [12.452793482107568, 41.900284727712034],
-    ]
-]
+    ],
+];
 
 const vatikanstatenPolygon: LandPolygon = {
     type: "FeatureCollection",
@@ -125,32 +126,47 @@ const vatikanstatenPolygon: LandPolygon = {
             properties: {},
             geometry: {
                 type: "Polygon",
-                coordinates: vatikanstatenPolygonKoordinater
-            }
-        }
+                coordinates: vatikanstatenPolygonKoordinater,
+            },
+        },
     ],
     fillPaint: "#f1e88e",
-    lineColor: "#fff463"
-}
+    lineColor: "#fff463",
+};
 
 const vatikanstatenHotellMarkører: HotellMarkør[] = [
     {
         navn: "Hotel Pacific Roma",
         lng: 12.446034538768524,
         lat: 41.9106008823628,
-        antallOvernattinger: 2
-    }
-]
+        antallOvernattinger: 2,
+    },
+];
+
+const vatikanstatenTogRuter: Togrute[] = [
+    {
+        origin: "Roma Fiumicino",
+        destination: "Roma Termini",
+        ruteKoordinater: romaFiumicinoTilRomaTermini,
+    },
+];
+
+const vatikanstatenHøyestePunktMarkør: HøyestePunktMarkør = {
+    navn: "Colle Vaticano",
+    moh: 75,
+    lng: 12.453488156421663,
+    lat: 41.90520125211517,
+};
 
 export const vatikanstatenLandData: Land = {
     land: "Vatikanstaten",
-    høyestePunkt: "Colle Vaticano",
-    høystePunktMoh: 75,
     fom: "21.02.2025",
     tom: "23.02.2025",
     kartData: {
         flyruter: vatikanstatenFlyruter,
+        togruter: vatikanstatenTogRuter,
+        høyestePunktMarkør: vatikanstatenHøyestePunktMarkør,
         landPolygon: vatikanstatenPolygon,
-        hotellMarkører: vatikanstatenHotellMarkører
-    }
-}
+        hotellMarkører: vatikanstatenHotellMarkører,
+    },
+};
