@@ -13,7 +13,7 @@ export interface KartData {
     togruter?: Togrute[];
     landPolygon: LandPolygon;
     høyestePunktMarkør: HøyestePunktMarkør;
-    hotellMarkører: HotellMarkør[];
+    hotellMarkører?: HotellMarkør[];
 }
 
 export interface LandPolygon extends FeatureCollection {

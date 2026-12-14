@@ -13,7 +13,7 @@ function App() {
                 {alleLand.map((land) => (
                     <>
                         <FlyruterMapArc flyruter={land.kartData.flyruter} />
-                        {land.kartData.togruter.length && <TogruterMapRoute togruter={land.kartData.togruter} />}
+                        {!!land.kartData.togruter?.length && <TogruterMapRoute togruter={land.kartData.togruter} />}
                         <MapGeoJSON
                             data={land.kartData.landPolygon}
                             fillPaint={{ "fill-color": land.kartData.landPolygon.fillPaint, "fill-opacity": 0.25 }}

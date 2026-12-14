@@ -2,7 +2,7 @@
 
 Kart som visualiserer reisene relatert til Eltons europeiske topper prosjektet
 
-## Eksempel på overpass turbo spørring for en spesifik toglinje
+### Eksempel på overpass turbo spørring for en spesifik toglinje
 
 ```
 [out:json][timeout:60];
@@ -18,6 +18,30 @@ area["name"="Lazio"]["admin_level"="4"]->.lazio;
 way(r.routes:"")->.tracks;
 .tracks out body;
 node(w.tracks);
+out skel qt;
+```
+
+### Eksempel på overpass turvo spørring for en toglinje mellom to byer
+```
+[out:json][timeout:90];
+
+nwr["railway"="station"]["name"~"^Nice.Ville$",i](43.69,7.25,43.75,7.43)->.nice;
+nwr["railway"="station"]["name"~"^Monaco",i](43.69,7.25,43.75,7.43)->.monaco;
+.nice out center;
+.monaco out center;
+
+way(around.nice:150)["railway"="rail"]->.wNice;
+way(around.monaco:150)["railway"="rail"]->.wMonaco;
+rel(bw.wNice)["type"="route"]["route"="train"]->.rNice;
+rel(bw.wMonaco)["type"="route"]["route"="train"]->.rMonaco;
+rel.rNice.rMonaco->.routes;
+.routes out body;
+
+way(r.routes:"")(43.695,7.2617,43.745,7.4196)->.tracks;
+.tracks out body;
+
+// Clip points: west edge = Nice-Ville lon, east edge = Monaco-Monte-Carlo lon
+node(w.tracks)(43.695,7.2617,43.745,7.4196);
 out skel qt;
 ```
 
