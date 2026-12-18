@@ -58,3 +58,10 @@ out skel qt;
 ```bash
 ./osm-til-koordinater.sh src/data/49_vatikanstaten/tog.geojson src/data/49_vatikanstaten/tog.json 11856
 ```
+
+### Enda en variant
+
+```bash
+./osm-til-koordinater.sh src/data/48_monaco/tog.geojson \
+  src/data/48_monaco/tog.json --between 3400645194 9952646937
+```
