@@ -142,6 +142,7 @@ const monacoHøyestePunktMarkør: HøyestePunktMarkør = {
 
 export const monacoLandData: Land = {
     land: "Monaco",
+    rang: 48,
     fom: "07.03.2025",
     tom: "09.03.2025",
     kartData: {

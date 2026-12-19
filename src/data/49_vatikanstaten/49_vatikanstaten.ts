@@ -160,6 +160,7 @@ const vatikanstatenHøyestePunktMarkør: HøyestePunktMarkør = {
 
 export const vatikanstatenLandData: Land = {
     land: "Vatikanstaten",
+    rang: 49,
     fom: "21.02.2025",
     tom: "23.02.2025",
     kartData: {

@@ -3,6 +3,7 @@ import type { MapArcDatum } from "@/components/ui/map.tsx";
 
 export interface Land {
     land: string;
+    rang: number;
     fom: string;
     tom: string;
     kartData: KartData;
