@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-    base: "/kart",
+    base: "/eltons-europeiske-topper-kart",
     plugins: [react(), tailwindcss()],
     resolve: {
         alias: {
