@@ -4,6 +4,7 @@ import { Map, MapControls, MapGeoJSON } from "@/components/ui/map";
 import { FlyruterMapArc } from "./components/FlyruterMapArc.tsx";
 import { HøyestePunktMapMarker } from "./components/HøyestePunktMapMarker.tsx";
 import { TogruterMapRoute } from "./components/TogruterMapRoute.tsx";
+import { VeiruterMapRoute } from "./components/VeiruterMapRoute.tsx";
 import { alleLand } from "./data/alleLand.ts";
 
 function App() {
@@ -17,9 +18,15 @@ function App() {
                 <MapControls position="top-right" showZoom showCompass showLocate showFullscreen />
 
                 <FlyruterMapArc flyruter={landSortertPåRang[valgtLandIndex].kartData.flyruter} />
+
                 {landSortertPåRang[valgtLandIndex].kartData.togruter?.length && (
                     <TogruterMapRoute togruter={landSortertPåRang[valgtLandIndex].kartData.togruter} />
                 )}
+
+                {landSortertPåRang[valgtLandIndex].kartData.veiruter?.length && (
+                    <VeiruterMapRoute veiruter={landSortertPåRang[valgtLandIndex].kartData.veiruter} />
+                )}
+
                 <MapGeoJSON
                     data={landSortertPåRang[valgtLandIndex].kartData.landPolygon}
                     fillPaint={{
@@ -31,6 +38,7 @@ function App() {
                         "line-width": 2,
                     }}
                 />
+
                 <HøyestePunktMapMarker
                     høyestePunktMarkør={landSortertPåRang[valgtLandIndex].kartData.høyestePunktMarkør}
                 />

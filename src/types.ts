@@ -12,6 +12,7 @@ export interface Land {
 export interface KartData {
     flyruter: Flyrute[];
     togruter?: Togrute[];
+    veiruter?: [number, number][][];
     landPolygon: LandPolygon;
     høyestePunktMarkør: HøyestePunktMarkør;
     hotellMarkører?: HotellMarkør[];

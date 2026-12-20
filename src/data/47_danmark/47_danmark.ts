@@ -1,5 +1,6 @@
 import type { Flyrute, HøyestePunktMarkør, Land } from "../../types.ts";
 import { danmarkLandPolygon } from "./polygon.ts";
+import { billundLufthavnTilMøllehøjVeiKoordinater } from "./vei.ts";
 
 const danmarkFlyruter: Flyrute[] = [
     {
@@ -38,5 +39,6 @@ export const danmarkLandData: Land = {
         flyruter: danmarkFlyruter,
         høyestePunktMarkør: danmarkHøyestePunktMarkør,
         landPolygon: danmarkLandPolygon,
+        veiruter: [billundLufthavnTilMøllehøjVeiKoordinater],
     },
 };
